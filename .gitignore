@@ -1,0 +1,6 @@
+run_tests
+*.dSYM/
+*.o
+*.d
+compile_flags.txt
+
