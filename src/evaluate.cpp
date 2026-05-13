@@ -67,6 +67,8 @@ Result<Value> apply_logical_op(F op, const Value &left, const Value &right) {
       Error{ErrorKind::TypeMismatch, "logical operation on non-bool operands"});
 }
 
+} // namespace
+
 Result<Value> apply_binary_op(BinaryOp op, const Value &left,
                               const Value &right) {
   switch (op) {
@@ -129,8 +131,6 @@ Result<Value> apply_unary_op(UnaryOp op, const Value &inner) {
   }
   std::unreachable();
 }
-
-} // namespace
 
 Result<Value> evaluate(const Expr &e, const Context &ctx) {
   auto v = overload{

@@ -2,8 +2,8 @@ CXX      ?= clang++
 CXXFLAGS ?= -std=c++23 -Wall -Wextra -Wpedantic -O0 -g
 INCLUDES  = -Isrc
 
-LIB_SOURCES  = src/ast.cpp src/evaluate.cpp
-LIB_HEADERS  = src/ast.hpp src/types.hpp src/evaluate.hpp
+LIB_SOURCES  = src/ast.cpp src/evaluate.cpp src/fold.cpp
+LIB_HEADERS  = src/ast.hpp src/types.hpp src/evaluate.hpp src/fold.hpp
 TEST_SOURCES = tests/test.cpp
 
 TEST_TARGET = run_tests

@@ -26,6 +26,11 @@ private:
   std::unordered_map<std::string, Value> values_;
 };
 
+Result<Value> apply_binary_op(BinaryOp op, const Value &left,
+                              const Value &right);
+
+Result<Value> apply_unary_op(UnaryOp op, const Value &inner);
+
 Result<Value> evaluate(const Expr &e, const Context &ctx);
 
 } // namespace rulex
