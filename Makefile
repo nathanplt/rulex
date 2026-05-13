@@ -1,19 +1,24 @@
 CXX      ?= clang++
 CXXFLAGS ?= -std=c++23 -Wall -Wextra -Wpedantic -O0 -g
+INCLUDES  = -Isrc
 
-SOURCES = ast.cpp evaluate.cpp test.cpp
-HEADERS = ast.hpp types.hpp evaluate.hpp
-TARGET  = run_tests
+LIB_SOURCES  = src/ast.cpp src/evaluate.cpp
+LIB_HEADERS  = src/ast.hpp src/types.hpp src/evaluate.hpp
+TEST_SOURCES = tests/test.cpp
+
+TEST_TARGET = run_tests
 
 .PHONY: all test clean
 
-all: $(TARGET)
+all: $(TEST_TARGET)
 
-$(TARGET): $(SOURCES) $(HEADERS)
-	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
+$(TEST_TARGET): $(LIB_SOURCES) $(TEST_SOURCES) $(LIB_HEADERS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(LIB_SOURCES) $(TEST_SOURCES) -o $(TEST_TARGET)
 
-test: $(TARGET)
-	./$(TARGET)
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(TEST_TARGET)
+	rm -rf $(TEST_TARGET).dSYM
+

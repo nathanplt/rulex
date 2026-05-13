@@ -6,14 +6,13 @@
 
 namespace rulex {
 
-// Aggregates a pack of callables into a single overloaded callable, for use
-// with std::visit.
+// Aggregates a list of callables into a single overloaded callable type
 template <class... Ts> struct overload : Ts... {
   using Ts::operator()...;
 };
 template <class... Ts> overload(Ts...) -> overload<Ts...>;
 
-// Runtime result of evaluating a rule.
+// Runtime result of evaluating a rule
 using Value = std::variant<double, bool, std::string>;
 
 enum class ErrorKind {

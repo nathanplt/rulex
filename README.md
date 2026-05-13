@@ -16,7 +16,7 @@ ctx.set("customer.is_member", true);
 auto result = evaluate(*rule, ctx);  // *result == Value{15.0}
 ```
 
-This is the same shape as Google's CEL, AWS Cedar, Open Policy Agent's Rego, and the targeting languages inside every feature-flag platform: a rule is a pure function from a runtime context to a value. The caller decides what to do with the result - apply a discount, allow an action, set a feature flag, score a transaction.
+This similar to Google's CEL, AWS Cedar, Open Policy Agent's Rego, and the targeting languages inside every feature-flag platform: a rule is a pure function from a runtime context to a value. The caller decides what to do with the result - apply a discount, allow an action, set a feature flag, score a transaction.
 
 ## Language
 
@@ -44,7 +44,7 @@ Requires a C++23 compiler (Apple Clang 17+, Clang 17+, GCC 14+).
 Currently this is only an embedded C++ DSL and an AST evaluator. Eventually I would like to add the following:
 
 - Parser (text or JSON → `Expr`) and serializer (`Expr` → JSON)
-- Static type checking — reject `add(num, bool)` before evaluation
+- Static type checking - reject `add(num, bool)` before evaluation
 - Constant folding and other optimization passes
 - An explanation/trace pass for logs
 - Short-circuit semantics for `And` / `Or`

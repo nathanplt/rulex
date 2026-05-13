@@ -147,9 +147,9 @@ static void test_if_condition_must_be_bool() {
 }
 
 static void test_motivating_example() {
-  auto rule = if_(and_(gt(field("cart.total"), num(100.0)),
-                       field("customer.is_member")),
-                  num(15.0), num(5.0));
+  auto rule = if_(
+      and_(gt(field("cart.total"), num(100.0)), field("customer.is_member")),
+      num(15.0), num(5.0));
 
   Context member_big_cart;
   member_big_cart.set("cart.total", 150.0);

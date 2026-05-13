@@ -67,7 +67,8 @@ Result<Value> apply_logical_op(F op, const Value &left, const Value &right) {
       Error{ErrorKind::TypeMismatch, "logical operation on non-bool operands"});
 }
 
-Result<Value> apply_binary(BinaryOp op, const Value &left, const Value &right) {
+Result<Value> apply_binary_op(BinaryOp op, const Value &left,
+                              const Value &right) {
   switch (op) {
   case BinaryOp::Add:
     return apply_arithmetic_op(std::plus<>{}, left, right);
@@ -116,7 +117,7 @@ Result<Value> apply_binary(BinaryOp op, const Value &left, const Value &right) {
   std::unreachable();
 }
 
-Result<Value> apply_unary(UnaryOp op, const Value &inner) {
+Result<Value> apply_unary_op(UnaryOp op, const Value &inner) {
   switch (op) {
   case UnaryOp::Not: {
     if (std::holds_alternative<bool>(inner)) {
@@ -157,7 +158,7 @@ Result<Value> evaluate(const Expr &e, const Context &ctx) {
         if (!right)
           return std::unexpected(right.error());
 
-        return apply_binary(n.op, left.value(), right.value());
+        return apply_binary_op(n.op, left.value(), right.value());
       },
 
       [&ctx](const Unary &n) -> Result<Value> {
@@ -165,7 +166,7 @@ Result<Value> evaluate(const Expr &e, const Context &ctx) {
         if (!inner) {
           return std::unexpected(inner.error());
         }
-        return apply_unary(n.op, inner.value());
+        return apply_unary_op(n.op, inner.value());
       },
 
       [&ctx](const IfThenElse &n) -> Result<Value> {
