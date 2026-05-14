@@ -16,7 +16,7 @@ ctx.set("customer.is_member", true);
 auto result = evaluate(*rule, ctx);  // *result == Value{15.0}
 ```
 
-This similar to Google's CEL, AWS Cedar, Open Policy Agent's Rego, and the targeting languages inside every feature-flag platform: a rule is a pure function from a runtime context to a value. The caller decides what to do with the result - apply a discount, allow an action, set a feature flag, score a transaction.
+This similar to Google's CEL, AWS Cedar, Open Policy Agent's Rego, and the targeting languages inside many feature-flag platform: a rule is a pure function from a runtime context to a value. The caller decides what to do with the result (e.g., apply a discount, allow an action, send notification).
 
 ## Language
 
@@ -34,10 +34,40 @@ Evaluation returns `std::expected<Value, Error>`. Typed errors: `FieldNotFound`,
 ## Build
 
 ```
-make test
+make test       # build and run the test suite
+make example    # build and run examples/simple.cpp
 ```
 
 Requires a C++23 compiler (Apple Clang 17+, Clang 17+, GCC 14+).
+
+## Examples
+
+Currently, the only example is `examples/simple.cpp` which builds a small discount rule, pretty-prints it, runs the constant-folding pass, then evaluates it against a `Context`:
+
+```
+ORIGINAL EXPRESSION:
+if ((person.is_member && (person.cart_total > 50)) || (global.holiday == true))
+    if ((20 * 3.3) < person.age)
+        if ((5.5 / 2) == 2.25)
+            20
+        else
+            person.special_discount
+    else
+        25
+else
+    (2 + (0.3 * 10))
+
+AFTER FOLDING:
+if ((person.is_member && (person.cart_total > 50)) || (global.holiday == true))
+    if (66 < person.age)
+        person.special_discount
+    else
+        25
+else
+    5
+```
+
+Constant arithmetic collapses (`(2 + (0.3 * 10))` -> `5`). When an `if`'s condition is itself constant, the whole `if` collapses to the selected branch. Subtrees that depend on field lookups are left the same.
 
 ## Future work
 
@@ -45,7 +75,7 @@ Currently this is only an embedded C++ DSL and an AST evaluator. Eventually I wo
 
 - Parser (text or JSON → `Expr`) and serializer (`Expr` → JSON)
 - Static type checking - reject `add(num, bool)` before evaluation
-- Constant folding and other optimization passes
+- Further optimization passes
 - An explanation/trace pass for logs
 - Short-circuit semantics for `And` / `Or`
 - External context format and parser to build internal `Context` objects

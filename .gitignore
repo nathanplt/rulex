@@ -1,4 +1,5 @@
 run_tests
+run_example
 *.dSYM/
 *.o
 *.d
